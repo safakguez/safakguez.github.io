@@ -13,6 +13,7 @@
 
 ## Games
 
+- [Elfbane – Pixel Revenge RPG](https://safakguez.github.io/elfbane/): A fallen king rides back, gathers warriors and overthrows the elf kings one by one – a free pixel-art action adventure in black, white and red. 15 languages, offline.
 - [Frog Rise – Pixel Climb](https://safakguez.github.io/frogrise/): A pixel frog climbs up waterfalls across eight maps – a free arcade climbing game.
 - [Hen Heights – Chicken Climb](https://safakguez.github.io/henheights/): A pixel chicken jumps between houses all the way to space – a free arcade jumping game with leaderboards.
 - [Lovebirdoku – Logic Puzzle](https://safakguez.github.io/lovebirdoku/): A logic puzzle with lovebirds: bring every pair to its place using logic alone. 300 levels, puzzle of the day, 14 languages.
