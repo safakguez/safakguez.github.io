@@ -21,6 +21,7 @@
 - [Rare Feather – Daily Quiz](https://safakguez.github.io/rarefeather/): The daily quiz where the rare right answer wins: name a correct answer few other players think of. 14 languages.
 - [Raster Rally – Retro Racer](https://safakguez.github.io/rasterrally/): A retro racer in the pixel style of classic 8-bit home computers, with leaderboards.
 - [Snowball Valley – Roll & Grow](https://safakguez.github.io/snowballvalley/): Roll a growing snowball down the valley: flatten trees, jump over rocks and unlock seven characters – a free pixel-art downhill game. 14 languages, offline.
+- [Three Banners – Pixel RPG](https://safakguez.github.io/threebanners/): A schoolchild from Mossdale sets off with a parcel and saves the kingdom together with three peoples – a free turn-based role-playing game in colourful top-down pixel art. 15 languages, offline.
 - [Treble Rush – Darts Career](https://safakguez.github.io/treblerush/): A darts career from the pub tournament to the world final – a free darts game with leaderboards. 14 languages.
 
 ## Optional
