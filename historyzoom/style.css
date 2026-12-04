@@ -1,0 +1,37 @@
+/* History Zoom – Website (GitHub Pages). Keine externen Schriften, keine Cookies, kein Tracking. */
+:root {
+  --bg: #e7ebee; --surface: #fbfcfd; --ink: #141b23; --muted: #566270; --line: #c6ced7;
+  --accent: #2346d6; --accent-ink: #ffffff;
+  --e1: #b07f22; --e2: #9b3a48; --e3: #127c76; --e4: #566986; --e5: #6a45c6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1217; --surface: #161d25; --ink: #e5eaef; --muted: #93a1ae; --line: #2a3542;
+    --accent: #7f95ff; --accent-ink: #0d1217;
+    --e1: #dcaa4c; --e2: #d56b7a; --e3: #3db6ad; --e4: #93a6c4; --e5: #a084f0;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 30px; margin: 10px 0 12px; }
+h2 { font-size: 21px; margin: 28px 0 8px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { width: 64px; height: 64px; border-radius: 15px; }
+.brand .name { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+.tagline { color: var(--muted); margin: 10px 0 0; }
+.eras { display: flex; gap: 6px; margin: 18px 0 4px; }
+.eras span { flex: 1; height: 8px; border-radius: 4px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 18px 0; }
+.card h1 { font-size: 24px; }
+.badge { display: inline-block; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700;
+  background: var(--accent); color: var(--accent-ink); text-decoration: none; margin: 0 6px 6px 0; }
+span.badge { background: transparent; color: var(--muted); border: 1.5px solid var(--line); }
+.small { font-size: 14px; color: var(--muted); }
+.lang { font-size: 14px; }
+footer { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
