@@ -20,7 +20,7 @@
 - [History Zoom](https://safakguez.github.io/historyzoom/): A learning game for history and science – place people, events, inventions and discoveries on a timeline, with a short explanation after every card, a daily puzzle and a practice list for mistakes. 15 languages, offline.
 - [Lovebirdoku – Logic Puzzle](https://safakguez.github.io/lovebirdoku/): A logic puzzle with lovebirds: bring every pair to its place using logic alone. 300 levels, puzzle of the day, 14 languages.
 - [Paddle Blaze – Table Tennis](https://safakguez.github.io/paddleblaze/): Fast table tennis seen from above, with a power shot that charges over time – a free arcade sports game.
-- [Rare Feather – Daily Quiz](https://safakguez.github.io/rarefeather/): The daily quiz where the rare right answer wins: name a correct answer few other players think of. 14 languages.
+- [Rare Feather – Daily Quiz](https://safakguez.github.io/rarefeather/): The daily quiz where the rare right answer wins: name a correct answer few other players think of. 15 languages.
 - [Raster Rally – Retro Racer](https://safakguez.github.io/rasterrally/): A retro racer in the pixel style of classic 8-bit home computers, with leaderboards.
 - [Snowball Valley – Roll & Grow](https://safakguez.github.io/snowballvalley/): Roll a growing snowball down the valley: flatten trees, jump over rocks and unlock seven characters – a free pixel-art downhill game. 14 languages, offline.
 - [Three Banners – Pixel RPG](https://safakguez.github.io/threebanners/): A schoolchild from Mossdale sets off with a parcel and saves the kingdom together with three peoples – a free turn-based role-playing game in colourful top-down pixel art. 15 languages, offline.
