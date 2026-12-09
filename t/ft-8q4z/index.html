@@ -118,22 +118,52 @@ details.all summary{font-family:var(--display);font-weight:600;font-size:18px;cu
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .adbox{background:var(--surface);border-radius:16px;padding:24px;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:8px}
 .adbox .cd{font-family:var(--display);font-size:44px;font-weight:800;color:var(--accent)}
+/* Kopfleiste: Profil · Sprache · Teilen */
+.top{display:flex;justify-content:flex-end;gap:8px}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;padding:0}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Genres */
+.genres{display:flex;flex-wrap:wrap;gap:8px}
+.gchip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;font-weight:700;font-size:14px}
+.gchip small{font-weight:400;color:var(--muted);margin-left:4px}
+.gchip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gchip[aria-pressed="true"] small{color:inherit;opacity:.8}
+.sub{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+/* Profil-Blatt */
+.sheet{position:fixed;inset:0;background:rgba(10,12,24,.6);display:flex;align-items:flex-end;justify-content:center;z-index:15}
+.sheetbox{background:var(--surface);width:100%;max-width:560px;border-radius:18px 18px 0 0;max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:14px;
+  padding:20px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheethead{display:flex;justify-content:space-between;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px;text-align:center;font-variant-numeric:tabular-nums}
+.stat b{display:block;font-family:var(--display);font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;width:100%}
+.row span{color:var(--muted);font-size:14px}
+.row:last-child{border-bottom:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;max-width:calc(100% - 32px);text-align:center}
 @media (prefers-reduced-motion: reduce){.kw,.kbk{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="top" aria-label="Menü">
+    <button class="ib" id="btnProfile" aria-label="Profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
+    <button class="ib" id="btnLang" aria-label="Sprache">DE</button>
+    <button class="ib" id="btnShare" aria-label="Teilen"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+  </nav>
   <header class="head">
     <div class="staff" aria-hidden="true"></div>
     <div class="brand"><span class="clef" aria-hidden="true">𝄞</span><h1>Fünf Töne</h1></div>
     <p class="tag">Erkenne weltbekannte Melodien an ihren ersten fünf Tönen.</p>
-    <span class="mock">Mockup · 20 gemeinfreie Melodien</span>
+    <span class="mock">Mockup · 27 gemeinfreie Melodien</span>
   </header>
 
   <section class="panel" id="game" aria-live="polite"></section>
 
   <details class="all" id="all">
-    <summary>Probehören: alle 20 Melodien</summary>
+    <summary>Probehören: alle 27 Melodien</summary>
     <p class="note" style="margin-top:8px">Zum Prüfen, ob die Noten stimmen: „5“ spielt die ersten fünf Töne, ▶ die ganze Melodie.</p>
     <ul class="mlist" id="mlist"></ul>
   </details>
@@ -145,9 +175,26 @@ details.all summary{font-family:var(--display);font-weight:600;font-size:18px;cu
   <div class="adbox" role="dialog" aria-label="Werbepause">
     <div class="lbl" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700">Werbevideo (Beispiel)</div>
     <div class="cd" id="adcd">3</div>
-    <div>Danach hörst du einen Ton mehr – ohne Punktabzug.</div>
+    <div>Danach hörst du einen Ton mehr.</div>
   </div>
 </div>
+
+<div class="sheet" id="profile" hidden>
+  <div class="sheetbox" role="dialog" aria-label="Profil">
+    <div class="sheethead"><h2 style="font-size:22px">Profil</h2><button class="ib" id="closeProfile" aria-label="Schließen">✕</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="rows">
+      <button class="row" id="rowAdfree"><b>Werbefrei</b><span id="adfreeLbl">0,99 € · Extra-Töne ohne Video</span></button>
+      <button class="row" data-toast="Kauf wiederhergestellt (Beispiel)"><b>Kauf wiederherstellen</b><span>›</span></button>
+      <button class="row" data-toast="In der App: tägliche Erinnerung an die Melodie des Tages"><b>Tägliche Erinnerung</b><span>aus</span></button>
+      <button class="row" data-toast="In der App: 15 Sprachen"><b>Sprache</b><span>Deutsch</span></button>
+      <button class="row" data-toast="In der App: Einwilligung für Werbung ändern"><b>Datenschutz-Einstellungen</b><span>›</span></button>
+      <button class="row" data-toast="In der App: Notenquellen je Melodie (Mutopia, IMSLP)"><b>Quellen der Noten</b><span>›</span></button>
+    </div>
+    <p class="note">Rock- und Popsongs gibt es nicht: Ihre Melodien sind urheberrechtlich geschützt. Alle Melodien hier sind gemeinfrei.</p>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
 
 <script>
 const MELODIES = [
@@ -210,7 +257,28 @@ const MELODIES = [
   fact:'„Kirschblüte, Kirschblüte“ – eines der bekanntesten Lieder Japans, ursprünglich ein Stück für die Koto.'},
  {id:'jakob',title:'Bruder Jakob',who:'Französisches Volkslied',year:'18. Jahrhundert',cat:'Kinderlied',meter:'4/4',bpm:120,tr:12,
   notes:'C4:1 D4:1 E4:1 C4:1 C4:1 D4:1 E4:1 C4:1 E4:1 F4:1 G4:2 E4:1 F4:1 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4:1 C4:1 G4:.5 A4:.5 G4:.5 F4:.5 E4:1 C4:1 C4:1 G3:1 C4:2 C4:1 G3:1 C4:2',
-  fact:'Der Kanon „Frère Jacques“. Gustav Mahler zitiert ihn in Moll im dritten Satz seiner 1. Sinfonie.'}
+  fact:'Der Kanon „Frère Jacques“. Gustav Mahler zitiert ihn in Moll im dritten Satz seiner 1. Sinfonie.'},
+ {id:'entchen',title:'Alle meine Entchen',who:'Deutsches Kinderlied',year:'19. Jahrhundert',cat:'Kinderlied',meter:'4/4',bpm:150,tr:12,
+  notes:'C4:1 D4:1 E4:1 F4:1 G4:2 G4:2 A4:1 A4:1 A4:1 A4:1 G4:4 A4:1 A4:1 A4:1 A4:1 G4:4 F4:1 F4:1 F4:1 F4:1 E4:2 E4:2 D4:1 D4:1 D4:1 D4:1 C4:4',
+  fact:'Eines der ersten Lieder, die Kinder in Deutschland lernen: Die Melodie steigt Ton für Ton die Tonleiter hinauf.'},
+ {id:'twinkle',title:'Morgen kommt der Weihnachtsmann',who:'Französisches Volkslied',year:'18. Jahrhundert',cat:'Kinderlied',meter:'4/4',bpm:140,tr:12,
+  notes:'C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2 F4:1 F4:1 E4:1 E4:1 D4:1 D4:1 C4:2 G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2',
+  fact:'In Frankreich „Ah! vous dirai-je, maman“, in England „Twinkle, Twinkle, Little Star“. Mozart schrieb zwölf Variationen über die Melodie.'},
+ {id:'tannenbaum',title:'O Tannenbaum',who:'Deutsche Volksweise',year:'Text 1824',cat:'Weihnachten',meter:'3/4',bpm:100,tr:12,
+  notes:'D4:1 G4:.75 G4:.25 G4:1.5 A4:.5 B4:.75 B4:.25 B4:1.5 B4:.5 A4:.5 B4:.5 C5:1 F#4:1 A4:1 G4:2',
+  fact:'Den bekannten Text schrieb der Leipziger Lehrer Ernst Anschütz 1824 auf eine alte Volksweise.'},
+ {id:'susanna',title:'Oh! Susanna',who:'Stephen Foster',year:'1848',cat:'Evergreen',meter:'2/4',bpm:180,tr:12,
+  notes:'C4:.5 D4:.5 E4:1 G4:1 G4:1 A4:1 G4:1 E4:1 C4:1.5 D4:.5 E4:1 E4:1 D4:1 C4:1 D4:3',
+  fact:'Stephen Foster schrieb das Lied 1848. Kurz darauf wurde es zum Lied des kalifornischen Goldrauschs.'},
+ {id:'saints',title:'When the Saints Go Marching In',who:'Spiritual aus den USA',year:'19. Jahrhundert',cat:'Evergreen',meter:'4/4',bpm:200,tr:12,
+  notes:'C4:1 E4:1 F4:1 G4:5 R:1 C4:1 E4:1 F4:1 G4:5 R:1 C4:1 E4:1 F4:1 G4:2 E4:2 C4:2 E4:2 D4:6',
+  fact:'Ursprünglich ein geistliches Lied aus den Südstaaten der USA, heute ein Klassiker des New-Orleans-Jazz.'},
+ {id:'cucaracha',title:'La Cucaracha',who:'Mexikanisches Volkslied',year:'19. Jahrhundert',cat:'Evergreen',meter:'3/4',bpm:200,tr:12,
+  notes:'C4:.5 C4:.5 C4:.5 F4:1.5 A4:1 C4:.5 C4:.5 C4:.5 F4:1.5 A4:1.5 R:1 F4:1 F4:.5 E4:.5 E4:.5 D4:.5 D4:.5 C4:2.5',
+  fact:'Ein Lied über eine Kakerlake. Während der Mexikanischen Revolution sang man es mit immer neuen Strophen.'},
+ {id:'amazing',title:'Amazing Grace',who:'Volksweise „New Britain“ (USA)',year:'1829',cat:'Volkslied',meter:'3/4',bpm:110,tr:12,
+  notes:'D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 G4:2 E4:1 D4:2 D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 D5:3',
+  fact:'Den Text schrieb John Newton, ein früherer Sklavenhändler, 1779. Die Melodie ist seit 1829 belegt.'}
 ];
 
 /* ---------- Noten ---------- */
@@ -281,88 +349,134 @@ function lightKey(midi,delay,len){
 }
 
 /* ---------- Spiel ---------- */
-const ROUND=5, MAXPTS=10;
-const S={phase:'intro',round:[],i:0,total:0,results:[],shown:5,paid:0,ad:false,adShown:0,choices:[],picked:null};
+const ROUND=5, MAXPTS=10, MAX_EXTRA=3;
+const GENRES=[['mix','Gemischt'],['klassik','Klassik & Oper'],['ever','Evergreens'],['volk','Volkslieder der Welt'],['kinder','Kinderlieder'],['xmas','Weihnachten']];
+const GENRE_OF={ode:'klassik',elise:'klassik',fifth:'klassik',nacht:'klassik',turca:'klassik',kanon:'klassik',toccata:'klassik',fruehling:'klassik',troll:'klassik',braut:'klassik',
+  donau:'ever',entertainer:'ever',susanna:'ever',saints:'ever',cucaracha:'ever',
+  korob:'volk',green:'volk',sakura:'volk',amazing:'volk',
+  birthday:'kinder',jakob:'kinder',wiegen:'kinder',entchen:'kinder',twinkle:'kinder',
+  jingle:'xmas',stille:'xmas',tannenbaum:'xmas'};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S={phase:'intro',genre:'mix',practice:false,round:[],i:0,total:0,results:[],shown:5,extra:0,choices:[],picked:null,
+  wrong:store.get('ft.wrong',[]),stats:store.get('ft.stats',{played:0,right:0,best:0}),adfree:false};
 const $=id=>document.getElementById(id);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const cur=()=>S.round[S.i];
+const inGenre=g=>g==='mix'?MELODIES:MELODIES.filter(m=>GENRE_OF[m.id]===g);
+const ptsFor=extra=>Math.max(2,MAXPTS-2*extra);
+function toast(t){const el=$('toast'); el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,2600);}
 
-function newRound(){
-  S.round=shuffle([...MELODIES]).slice(0,ROUND); S.i=0; S.total=0; S.results=[]; startMelody();
+function newRound(practice){
+  S.practice=!!practice;
+  const src=practice?MELODIES.filter(m=>S.wrong.includes(m.id)):inGenre(S.genre);
+  S.round=shuffle([...src]).slice(0,ROUND); S.i=0; S.total=0; S.results=[];
+  if(S.round.length) startMelody();
 }
 function startMelody(){
-  const m=cur(); S.phase='play'; S.shown=5; S.paid=0; S.ad=false; S.adShown=0; S.picked=null;
-  S.choices=shuffle([m,...shuffle(MELODIES.filter(x=>x.id!==m.id)).slice(0,3)]);
+  const m=cur(); S.phase='play'; S.shown=5; S.extra=0; S.picked=null;
+  const same=shuffle(MELODIES.filter(x=>x.id!==m.id&&GENRE_OF[x.id]===GENRE_OF[m.id]));
+  const other=shuffle(MELODIES.filter(x=>x.id!==m.id&&GENRE_OF[x.id]!==GENRE_OF[m.id]));
+  S.choices=shuffle([m,...[...same,...other].slice(0,3)]);
   render(); play(m,S.shown);
 }
-function moreNote(){ S.shown++; S.paid++; render(); play(cur(),S.shown); }
-function adNote(){
-  S.ad=true; const box=$('ad'); box.hidden=false; let n=3; $('adcd').textContent=n;
-  const iv=setInterval(()=>{n--; $('adcd').textContent=n; if(n<=0){clearInterval(iv); box.hidden=true; S.shown++; S.adShown=1; render(); play(cur(),S.shown);}},1000);
+function extraNote(){
+  const unlock=()=>{S.shown++; S.extra++; render(); play(cur(),S.shown);};
+  if(S.adfree){unlock(); return;}
+  stopAll(); const box=$('ad'); box.hidden=false; let n=3; $('adcd').textContent=n;
+  const iv=setInterval(()=>{n--; $('adcd').textContent=n; if(n<=0){clearInterval(iv); box.hidden=true; unlock();}},1000);
 }
 function answer(id){
-  const m=cur(); const ok=id===m.id; const pts=ok?Math.max(1,MAXPTS-S.paid):0;
-  S.picked=id; S.total+=pts; S.results.push({m,ok,pts}); S.phase='reveal'; render(); play(m);
+  const m=cur(), ok=id===m.id, pts=ok?ptsFor(S.extra):0;
+  S.picked=id; S.total+=pts; S.results.push({m,ok,pts});
+  S.stats.played++; if(ok) S.stats.right++; store.set('ft.stats',S.stats);
+  if(ok) S.wrong=S.wrong.filter(x=>x!==m.id); else if(!S.wrong.includes(m.id)) S.wrong.push(m.id);
+  store.set('ft.wrong',S.wrong);
+  S.phase='reveal'; render(); play(m);
 }
-function next(){ stopAll(); S.i++; if(S.i>=ROUND){S.phase='end'; render();} else startMelody(); }
-
+function next(){
+  stopAll(); S.i++;
+  if(S.i>=S.round.length){ S.phase='end'; if(!S.practice&&S.total>S.stats.best){S.stats.best=S.total; store.set('ft.stats',S.stats);} render(); }
+  else startMelody();
+}
 function pipsHTML(){
   const m=cur(), max=pitched(m); let h='';
-  const total=Math.max(S.shown,5);
-  for(let k=0;k<total;k++){ const isAd=S.adShown&&k===S.shown-1; h+=`<span class="pip ${isAd?'ad':'on'}"></span>`; }
-  return `<div class="pips">${h}<span class="pipnote">${S.shown} von ${max} Tönen</span></div>`;
+  for(let k=0;k<S.shown;k++) h+=`<span class="pip ${k>=5?'ad':'on'}"></span>`;
+  return `<div class="pips">${h}<span class="pipnote">${S.shown} von ${max} Tönen · bis ${ptsFor(S.extra)} Punkte</span></div>`;
+}
+function genreChips(){
+  return `<div class="genres" role="group" aria-label="Genre">${GENRES.map(([g,l])=>`<button class="gchip" data-g="${g}" aria-pressed="${S.genre===g}">${l}<small>${inGenre(g).length}</small></button>`).join('')}</div>`;
+}
+function practiceBtn(){
+  const n=S.wrong.length;
+  return `<button class="btn" id="practice" ${n?'':'disabled'}>Fehler üben <small>${n?n+' Melodie'+(n>1?'n':''):'keine'}</small></button>`;
 }
 function render(){
   const g=$('game');
   if(S.phase==='intro'){
     g.innerHTML=`<div class="intro"><h2 style="font-size:24px;margin-bottom:8px">So geht’s</h2>
-      <ol class="rules"><li>Du hörst die ersten <b>fünf Töne</b> einer berühmten Melodie.</li>
-      <li>Wähle aus vier Antworten. Gleich erkannt: <b>10 Punkte</b>.</li>
-      <li>Zu schwer? <b>Noch ein Ton</b> kostet einen Punkt – oder einmal pro Melodie ein Ton gratis per Werbevideo.</li>
-      <li>Danach hörst du die ganze Melodie und erfährst, woher sie stammt.</li></ol></div>
+      <ol class="rules"><li>Du hörst die ersten <b>fünf Töne</b> einer berühmten Melodie und wählst aus vier Antworten.</li>
+      <li>Gleich erkannt: <b>10 Punkte</b>.</li>
+      <li>Zu schwer? Ein <b>Werbevideo</b> schaltet einen weiteren Ton frei – bis zu drei. Mit jedem Extra-Ton gibt es 2 Punkte weniger.</li>
+      <li>Was du nicht wusstest, landet unter <b>Fehler üben</b>, bis du es kannst.</li></ol></div>
+      <div class="sub">Genre wählen</div>${genreChips()}
       ${keyboardHTML()}
-      <div class="ctrls"><button class="btn primary" id="go">▶ Runde starten <small>5 Melodien</small></button></div>`;
-    $('go').onclick=newRound; return;
+      <div class="ctrls"><button class="btn primary" id="go">▶ Runde starten <small>${Math.min(ROUND,inGenre(S.genre).length)} Melodien</small></button>${practiceBtn()}</div>`;
+    g.querySelectorAll('.gchip').forEach(b=>b.onclick=()=>{S.genre=b.dataset.g; render();});
+    $('go').onclick=()=>newRound(false); if(S.wrong.length) $('practice').onclick=()=>newRound(true); return;
   }
   if(S.phase==='end'){
-    const d=new Date(); const date=`${d.getDate()}.${d.getMonth()+1}.`;
-    const share=`Fünf Töne · ${date}\n${S.results.map(r=>r.ok?'🎵':'⬛').join('')}  ${S.total} von ${ROUND*MAXPTS} Punkten`;
-    g.innerHTML=`<div class="bar"><span class="lbl">Runde geschafft</span><span class="pts">${S.total} Punkte</span></div>
+    const d=new Date(), date=`${d.getDate()}.${d.getMonth()+1}.`, max=S.round.length*MAXPTS;
+    const share=`Fünf Töne · ${date}\n${S.results.map(r=>r.ok?'🎵':'⬛').join('')}  ${S.total} von ${max} Punkten`;
+    g.innerHTML=`<div class="bar"><span class="lbl">${S.practice?'Fehler geübt':'Runde geschafft'}</span><span class="pts">${S.total} Punkte</span></div>
       <ul class="endlist">${S.results.map(r=>`<li><span>${r.ok?'🎵':'⬛'} ${r.m.title}</span><b>${r.pts}</b></li>`).join('')}</ul>
-      <div><div class="lbl" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px">Ergebnis teilen (verrät keine Lösung)</div>
-      <pre class="share" id="share">${share}</pre></div>
-      <div class="ctrls"><button class="btn" id="copy">Text kopieren</button><button class="btn primary" id="again">Neue Runde</button></div>
-      <p class="note">In der App: jeden Tag dieselben fünf Melodien für alle (mit Serie), Reisen durch die Epochen von Barock bis Ragtime, Weihnachts- und Volkslied-Themen, eine Sammlung und eine Übungsliste für Fehler.</p>`;
-    $('again').onclick=newRound;
-    $('copy').onclick=()=>{navigator.clipboard?.writeText(share).then(()=>{$('copy').textContent='Kopiert';},()=>{const r=document.createRange();r.selectNodeContents($('share'));getSelection().removeAllRanges();getSelection().addRange(r);});};
+      <div><div class="sub" style="margin-bottom:6px">Ergebnis teilen (verrät keine Lösung)</div><pre class="share" id="share">${share}</pre></div>
+      <div class="ctrls"><button class="btn" id="copy">Text kopieren</button><button class="btn primary" id="again">Neue Runde</button>${practiceBtn()}<button class="btn" id="home">Genre wechseln</button></div>
+      <p class="note">In der App außerdem: jeden Tag dieselben fünf Melodien für alle (mit Serie), Reisen durch die Epochen und eine Sammlung aller erkannten Melodien.</p>`;
+    $('again').onclick=()=>newRound(S.practice&&S.wrong.length>0);
+    $('home').onclick=()=>{S.phase='intro'; render();};
+    if(S.wrong.length) $('practice').onclick=()=>newRound(true);
+    $('copy').onclick=()=>{navigator.clipboard?.writeText(share).then(()=>toast('Kopiert'),()=>{const r=document.createRange();r.selectNodeContents($('share'));getSelection().removeAllRanges();getSelection().addRange(r);});};
     return;
   }
   const m=cur(), max=pitched(m), done=S.phase==='reveal';
   const res=done?S.results[S.results.length-1]:null;
-  g.innerHTML=`<div class="bar"><span class="lbl">Melodie ${S.i+1} von ${ROUND}</span><span class="pts">${S.total} Punkte</span></div>
+  const canExtra=S.extra<MAX_EXTRA&&S.shown<max;
+  g.innerHTML=`<div class="bar"><span class="lbl">${S.practice?'Fehler üben · ':''}Melodie ${S.i+1} von ${S.round.length}</span><span class="pts">${S.total} Punkte</span></div>
     ${pipsHTML()}
     ${keyboardHTML()}
     <div class="ctrls">
       <button class="btn" id="replay">▶ ${done?'Ganze Melodie':'Nochmal hören'}</button>
-      ${done?'':`<button class="btn" id="more" ${S.shown>=max?'disabled':''}>+1 Ton <small>−1 Punkt</small></button>
-      <button class="btn brass" id="adbtn" ${S.ad||S.shown>=max?'disabled':''}>▶ Ton gratis <small>Werbevideo</small></button>`}
+      ${done?'':`<button class="btn brass" id="extra" ${canExtra?'':'disabled'}>${S.adfree?'+ Extra-Ton':'▶ Extra-Ton'} <small>${S.adfree?'werbefrei':'Video'} · ${S.extra}/${MAX_EXTRA}</small></button>`}
     </div>
     <div class="q">${done?'Die Auflösung':'Welche Melodie ist das?'}</div>
     <div class="choices">${S.choices.map(c=>{
       const cls=done?(c.id===m.id?'right':(c.id===S.picked?'wrong':'')):'';
       return `<button class="choice ${cls}" data-id="${c.id}" ${done?'disabled':''}><b>${c.title}</b><span>${c.who}</span></button>`;}).join('')}</div>
     ${done?`<div class="reveal">
-      <span class="chip ${res.ok?'ok':'no'}">${res.ok?`Richtig · +${res.pts} Punkte`:'Leider falsch · 0 Punkte'}</span>
+      <span class="chip ${res.ok?'ok':'no'}">${res.ok?`Richtig · +${res.pts} Punkte`:'Leider falsch · kommt in „Fehler üben“'}</span>
       <h2>${m.title}</h2>
       <div class="meta"><span><b>${m.who}</b></span><span>${m.year}</span><span>${m.cat}</span><span>Takt ${m.meter}</span></div>
       <p class="fact">${m.fact}</p>
-      <div class="ctrls"><button class="btn primary" id="next">${S.i+1<ROUND?'Nächste Melodie':'Zum Ergebnis'}</button></div>
+      <div class="ctrls"><button class="btn primary" id="next">${S.i+1<S.round.length?'Nächste Melodie':'Zum Ergebnis'}</button></div>
     </div>`:''}`;
   $('replay').onclick=()=>play(m,done?null:S.shown);
-  if(!done){ $('more').onclick=moreNote; $('adbtn').onclick=adNote;
-    g.querySelectorAll('.choice').forEach(b=>b.onclick=()=>answer(b.dataset.id)); }
+  if(!done){ $('extra').onclick=extraNote; g.querySelectorAll('.choice').forEach(b=>b.onclick=()=>answer(b.dataset.id)); }
   else $('next').onclick=next;
 }
+
+/* ---------- Profil, Sprache, Teilen ---------- */
+function openProfile(){
+  const s=S.stats, q=s.played?Math.round(100*s.right/s.played):0;
+  $('stats').innerHTML=`<div class="stat"><b>${s.played}</b><span>gespielt</span></div><div class="stat"><b>${q} %</b><span>richtig</span></div><div class="stat"><b>${s.best}</b><span>beste Runde</span></div>`;
+  $('adfreeLbl').textContent=S.adfree?'aktiv (Beispiel) · tippen zum Ausschalten':'0,99 € · Extra-Töne ohne Video';
+  $('profile').hidden=false;
+}
+$('btnProfile').onclick=openProfile;
+$('closeProfile').onclick=()=>$('profile').hidden=true;
+$('profile').onclick=e=>{ if(e.target.id==='profile') $('profile').hidden=true; const r=e.target.closest('[data-toast]'); if(r) toast(r.dataset.toast); };
+$('rowAdfree').onclick=()=>{S.adfree=!S.adfree; openProfile(); toast(S.adfree?'Werbefrei aktiv (Beispiel)':'Werbefrei aus'); if(S.phase==='play') render();};
+$('btnLang').onclick=()=>toast('In der App: 15 Sprachen, auch Türkisch und Aserbaidschanisch');
+$('btnShare').onclick=()=>toast('In der App: teilt beide Store-Links');
 
 /* ---------- Probehören ---------- */
 function buildList(){
