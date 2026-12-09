@@ -134,7 +134,10 @@ details.all summary{font-family:var(--display);font-weight:600;font-size:18px;cu
 .sheetbox{background:var(--surface);width:100%;max-width:560px;border-radius:18px 18px 0 0;max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:14px;
   padding:20px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .sheethead{display:flex;justify-content:space-between;align-items:center}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.daily{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:12px 14px}
+.streak{font-family:var(--display);font-size:22px;font-weight:800;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.done{font-weight:700;color:var(--accent-ink)}
 .stat{background:var(--bg);border-radius:10px;padding:10px;text-align:center;font-variant-numeric:tabular-nums}
 .stat b{display:block;font-family:var(--display);font-size:22px}
 .stat span{font-size:12px;color:var(--muted)}
@@ -190,6 +193,7 @@ details.all summary{font-family:var(--display);font-weight:600;font-size:18px;cu
       <button class="row" data-toast="In der App: 15 Sprachen"><b>Sprache</b><span>Deutsch</span></button>
       <button class="row" data-toast="In der App: Einwilligung für Werbung ändern"><b>Datenschutz-Einstellungen</b><span>›</span></button>
       <button class="row" data-toast="In der App: Notenquellen je Melodie (Mutopia, IMSLP)"><b>Quellen der Noten</b><span>›</span></button>
+      <button class="row" id="rowNextDay"><b>Test: einen Tag weiter</b><span>nur im Mockup</span></button>
     </div>
     <p class="note">Rock- und Popsongs gibt es nicht: Ihre Melodien sind urheberrechtlich geschützt. Alle Melodien hier sind gemeinfrei.</p>
   </div>
@@ -358,7 +362,18 @@ const GENRE_OF={ode:'klassik',elise:'klassik',fifth:'klassik',nacht:'klassik',tu
   jingle:'xmas',stille:'xmas',tannenbaum:'xmas'};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const S={phase:'intro',genre:'mix',practice:false,round:[],i:0,total:0,results:[],shown:5,extra:0,choices:[],picked:null,
-  wrong:store.get('ft.wrong',[]),stats:store.get('ft.stats',{played:0,right:0,best:0}),adfree:false};
+  wrong:store.get('ft.wrong',[]),stats:store.get('ft.stats',{played:0,right:0,best:0}),adfree:false,
+  daily:false,day:store.get('ft.day',{last:null,streak:0,best:0,score:0})};
+/* Tages-Serie: Melodie des Tages, für alle gleich (aus dem Datum gemischt) */
+let DAY_OFF=store.get('ft.off',0);
+const dayKey=(back=0)=>{const d=new Date(Date.now()+(DAY_OFF-back)*864e5);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const dayLabel=()=>{const d=new Date(Date.now()+DAY_OFF*864e5);return `${d.getDate()}.${d.getMonth()+1}.`;};
+function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
+  return ()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296;};}
+function dailySet(){const r=seeded('ft'+dayKey()),a=[...MELODIES];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,ROUND);}
+const playedToday=()=>S.day.last===dayKey();
+const streakNow=()=>(S.day.last===dayKey()||S.day.last===dayKey(1))?S.day.streak:0;
+const tage=n=>n===1?'1 Tag':n+' Tage';
 const $=id=>document.getElementById(id);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const cur=()=>S.round[S.i];
@@ -366,8 +381,11 @@ const inGenre=g=>g==='mix'?MELODIES:MELODIES.filter(m=>GENRE_OF[m.id]===g);
 const ptsFor=extra=>Math.max(2,MAXPTS-2*extra);
 function toast(t){const el=$('toast'); el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,2600);}
 
+function newDaily(){
+  S.daily=true; S.practice=false; S.round=dailySet(); S.i=0; S.total=0; S.results=[]; startMelody();
+}
 function newRound(practice){
-  S.practice=!!practice;
+  S.daily=false; S.practice=!!practice;
   const src=practice?MELODIES.filter(m=>S.wrong.includes(m.id)):inGenre(S.genre);
   S.round=shuffle([...src]).slice(0,ROUND); S.i=0; S.total=0; S.results=[];
   if(S.round.length) startMelody();
@@ -395,7 +413,10 @@ function answer(id){
 }
 function next(){
   stopAll(); S.i++;
-  if(S.i>=S.round.length){ S.phase='end'; if(!S.practice&&S.total>S.stats.best){S.stats.best=S.total; store.set('ft.stats',S.stats);} render(); }
+  if(S.i>=S.round.length){
+    S.phase='end'; if(!S.practice&&S.total>S.stats.best){S.stats.best=S.total; store.set('ft.stats',S.stats);}
+    if(S.daily&&!playedToday()){S.day.streak=(S.day.last===dayKey(1)?S.day.streak:0)+1; S.day.last=dayKey(); S.day.best=Math.max(S.day.best,S.day.streak); S.day.score=S.total; store.set('ft.day',S.day);}
+    render(); }
   else startMelody();
 }
 function pipsHTML(){
@@ -417,22 +438,28 @@ function render(){
       <ol class="rules"><li>Du hörst die ersten <b>fünf Töne</b> einer berühmten Melodie und wählst aus vier Antworten.</li>
       <li>Gleich erkannt: <b>10 Punkte</b>.</li>
       <li>Zu schwer? Ein <b>Werbevideo</b> schaltet einen weiteren Ton frei – bis zu drei. Mit jedem Extra-Ton gibt es 2 Punkte weniger.</li>
-      <li>Was du nicht wusstest, landet unter <b>Fehler üben</b>, bis du es kannst.</li></ol></div>
-      <div class="sub">Genre wählen</div>${genreChips()}
+      <li>Was du nicht wusstest, landet unter <b>Fehler üben</b>, bis du es kannst.</li>
+      <li>Spiel jeden Tag die <b>Melodie des Tages</b> – so wächst deine Serie.</li></ol></div>
+      <div class="daily"><div><div class="sub">Melodie des Tages · ${dayLabel()}</div><div class="streak">Serie: ${tage(streakNow())}</div></div>
+        ${playedToday()?`<span class="done">Heute gespielt · ${S.day.score} Punkte</span>`:`<button class="btn primary" id="daily">▶ Tagesrunde</button>`}</div>
+      <div class="sub">Freies Spiel · Genre wählen</div>${genreChips()}
       ${keyboardHTML()}
-      <div class="ctrls"><button class="btn primary" id="go">▶ Runde starten <small>${Math.min(ROUND,inGenre(S.genre).length)} Melodien</small></button>${practiceBtn()}</div>`;
+      <div class="ctrls"><button class="btn" id="go">▶ Runde starten <small>${Math.min(ROUND,inGenre(S.genre).length)} Melodien</small></button>${practiceBtn()}</div>`;
     g.querySelectorAll('.gchip').forEach(b=>b.onclick=()=>{S.genre=b.dataset.g; render();});
-    $('go').onclick=()=>newRound(false); if(S.wrong.length) $('practice').onclick=()=>newRound(true); return;
+    $('go').onclick=()=>newRound(false); if(S.wrong.length) $('practice').onclick=()=>newRound(true);
+    if(!playedToday()) $('daily').onclick=newDaily; return;
   }
   if(S.phase==='end'){
     const d=new Date(), date=`${d.getDate()}.${d.getMonth()+1}.`, max=S.round.length*MAXPTS;
-    const share=`Fünf Töne · ${date}\n${S.results.map(r=>r.ok?'🎵':'⬛').join('')}  ${S.total} von ${max} Punkten`;
-    g.innerHTML=`<div class="bar"><span class="lbl">${S.practice?'Fehler geübt':'Runde geschafft'}</span><span class="pts">${S.total} Punkte</span></div>
+    const share=S.daily?`Fünf Töne · Melodie des Tages ${dayLabel()}\n${S.results.map(r=>r.ok?'🎵':'⬛').join('')}  ${S.total} von ${max} Punkten · Serie: ${tage(streakNow())}`
+      :`Fünf Töne · ${date}\n${S.results.map(r=>r.ok?'🎵':'⬛').join('')}  ${S.total} von ${max} Punkten`;
+    g.innerHTML=`<div class="bar"><span class="lbl">${S.daily?'Melodie des Tages geschafft':S.practice?'Fehler geübt':'Runde geschafft'}</span><span class="pts">${S.total} Punkte</span></div>
+      ${S.daily?`<div class="daily"><div class="streak">Serie: ${tage(streakNow())}</div><span class="done">Beste Serie: ${tage(S.day.best)}</span></div>`:''}
       <ul class="endlist">${S.results.map(r=>`<li><span>${r.ok?'🎵':'⬛'} ${r.m.title}</span><b>${r.pts}</b></li>`).join('')}</ul>
       <div><div class="sub" style="margin-bottom:6px">Ergebnis teilen (verrät keine Lösung)</div><pre class="share" id="share">${share}</pre></div>
-      <div class="ctrls"><button class="btn" id="copy">Text kopieren</button><button class="btn primary" id="again">Neue Runde</button>${practiceBtn()}<button class="btn" id="home">Genre wechseln</button></div>
+      <div class="ctrls"><button class="btn" id="copy">Text kopieren</button><button class="btn primary" id="again">${S.daily?'Freies Spiel':'Neue Runde'}</button>${practiceBtn()}<button class="btn" id="home">Genre wechseln</button></div>
       <p class="note">In der App außerdem: jeden Tag dieselben fünf Melodien für alle (mit Serie), Reisen durch die Epochen und eine Sammlung aller erkannten Melodien.</p>`;
-    $('again').onclick=()=>newRound(S.practice&&S.wrong.length>0);
+    $('again').onclick=()=>S.daily?(S.phase='intro',render()):newRound(S.practice&&S.wrong.length>0);
     $('home').onclick=()=>{S.phase='intro'; render();};
     if(S.wrong.length) $('practice').onclick=()=>newRound(true);
     $('copy').onclick=()=>{navigator.clipboard?.writeText(share).then(()=>toast('Kopiert'),()=>{const r=document.createRange();r.selectNodeContents($('share'));getSelection().removeAllRanges();getSelection().addRange(r);});};
@@ -441,7 +468,7 @@ function render(){
   const m=cur(), max=pitched(m), done=S.phase==='reveal';
   const res=done?S.results[S.results.length-1]:null;
   const canExtra=S.extra<MAX_EXTRA&&S.shown<max;
-  g.innerHTML=`<div class="bar"><span class="lbl">${S.practice?'Fehler üben · ':''}Melodie ${S.i+1} von ${S.round.length}</span><span class="pts">${S.total} Punkte</span></div>
+  g.innerHTML=`<div class="bar"><span class="lbl">${S.daily?'Melodie des Tages · ':S.practice?'Fehler üben · ':''}${S.i+1} von ${S.round.length}</span><span class="pts">${S.total} Punkte</span></div>
     ${pipsHTML()}
     ${keyboardHTML()}
     <div class="ctrls">
@@ -467,7 +494,7 @@ function render(){
 /* ---------- Profil, Sprache, Teilen ---------- */
 function openProfile(){
   const s=S.stats, q=s.played?Math.round(100*s.right/s.played):0;
-  $('stats').innerHTML=`<div class="stat"><b>${s.played}</b><span>gespielt</span></div><div class="stat"><b>${q} %</b><span>richtig</span></div><div class="stat"><b>${s.best}</b><span>beste Runde</span></div>`;
+  $('stats').innerHTML=`<div class="stat"><b>${streakNow()}</b><span>Serie (Tage)</span></div><div class="stat"><b>${S.day.best}</b><span>beste Serie</span></div><div class="stat"><b>${s.played}</b><span>gespielt</span></div><div class="stat"><b>${q} %</b><span>richtig</span></div>`;
   $('adfreeLbl').textContent=S.adfree?'aktiv (Beispiel) · tippen zum Ausschalten':'0,99 € · Extra-Töne ohne Video';
   $('profile').hidden=false;
 }
@@ -475,6 +502,7 @@ $('btnProfile').onclick=openProfile;
 $('closeProfile').onclick=()=>$('profile').hidden=true;
 $('profile').onclick=e=>{ if(e.target.id==='profile') $('profile').hidden=true; const r=e.target.closest('[data-toast]'); if(r) toast(r.dataset.toast); };
 $('rowAdfree').onclick=()=>{S.adfree=!S.adfree; openProfile(); toast(S.adfree?'Werbefrei aktiv (Beispiel)':'Werbefrei aus'); if(S.phase==='play') render();};
+$('rowNextDay').onclick=()=>{DAY_OFF++; store.set('ft.off',DAY_OFF); $('profile').hidden=true; stopAll(); S.phase='intro'; render(); toast('Jetzt ist der '+dayLabel()+' (Test)');};
 $('btnLang').onclick=()=>toast('In der App: 15 Sprachen, auch Türkisch und Aserbaidschanisch');
 $('btnShare').onclick=()=>toast('In der App: teilt beide Store-Links');
 
