@@ -1,0 +1,43 @@
+/* Word Surgeon – Website (GitHub Pages). Keine externen Schriften, keine Cookies, kein Tracking. Hell zuerst (Sand/Indigo/Kupfer wie die App). */
+:root {
+  --bg: #f3f1ec; --surface: #ffffff; --ink: #1d2140; --muted: #5d6280; --line: #e2ded4;
+  --accent: #4a3fb0; --accent-ink: #ffffff; --gold: #b8692e;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14162b; --surface: #1d2140; --ink: #eeedf6; --muted: #a3a7c2; --line: #2d3260;
+    --accent: #a99ff0; --accent-ink: #14162b; --gold: #e0a06a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 28px; margin: 10px 0 12px; }
+h2 { font-size: 21px; margin: 28px 0 8px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { width: 64px; height: 64px; border-radius: 15px; }
+.brand .name { font-size: 28px; font-weight: 800; line-height: 1.1; }
+.brand .name em { font-style: normal; color: var(--gold); }
+.parts { font-family: ui-monospace, Menlo, monospace; font-size: 15px; }
+.parts b { color: var(--accent); } .parts i { color: var(--gold); font-style: normal; font-weight: 700; }
+.tagline { color: var(--muted); margin: 10px 0 0; }
+.stations { display: flex; gap: 6px; margin: 18px 0 4px; }
+.stations span { flex: 1; height: 8px; border-radius: 4px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 18px 0; }
+.card h1 { font-size: 24px; font-weight: 700; }
+.card h2 { color: var(--gold); margin-top: 4px; }
+.card.rights { border-left: 4px solid var(--gold); }
+.card.rights h3 { font-size: 17px; margin: 18px 0 4px; }
+.badge { display: inline-block; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700;
+  background: var(--accent); color: var(--accent-ink); text-decoration: none; margin: 0 6px 6px 0; }
+span.badge { background: transparent; color: var(--muted); border: 1.5px solid var(--gold); }
+.small { font-size: 14px; color: var(--muted); }
+.lang { font-size: 14px; }
+footer { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
