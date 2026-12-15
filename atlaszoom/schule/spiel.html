@@ -626,8 +626,10 @@ function grade(skill, iso, ok) {
   else { s.b = Math.max(0, s.b - 2); s.d = now; s.miss = (s.miss || 0) + 1; }
   ST.srs[k] = s; save();
 }
-function level(iso) { let t = 0; for (const s in SKILLS) t += Math.min(3, sk(s, iso).b); return t / 12; }
-const mastered = iso => Object.keys(SKILLS).every(s => sk(s, iso).b >= 3);
+// Nur die Fragearten zählen, die es für das Land gibt (Malediven, Vatikan … haben keine Umriss-Frage – sonst nie „gemeistert“)
+const skillsOf = iso => Object.keys(SKILLS).filter(s => typesFor(BY[iso], s).length);
+function level(iso) { const ks = skillsOf(iso); let t = 0; for (const s of ks) t += Math.min(3, sk(s, iso).b); return ks.length ? t / (3 * ks.length) : 0; }
+const mastered = iso => { const ks = skillsOf(iso); return ks.length > 0 && ks.every(s => sk(s, iso).b >= 3); };
 const discovered = iso => Object.keys(SKILLS).some(s => sk(s, iso).b >= 1);
 function levelColor(l) {
   if (l <= 0) return "";
@@ -1620,7 +1622,7 @@ function showSheet(iso) {
   const svg = document.getElementById("atlasmap"); svg.querySelectorAll(".hlq").forEach(e => e.classList.remove("hlq")); const e = el(svg, iso); if (e) e.classList.add("hlq");
   const known = discovered(iso);
   document.getElementById("sheet").innerHTML = `<div class="card newcard">${known ? learnCard(iso, false) : `<div class="lcard"><div><div class="fl" style="filter:blur(6px)">${flagSVG(iso)}</div></div><div class="facts"><b>??? </b>${T("undiscovered")}</div></div>`}
-    <div class="skills">${Object.entries(SKILLS).map(([s, l]) => `<div class="sk">${l}<div class="bar"><i style="width:${Math.min(3, sk(s, iso).b) / 3 * 100}%"></i></div></div>`).join("")}</div>
+    <div class="skills">${Object.entries(SKILLS).filter(([s]) => skillsOf(iso).includes(s)).map(([s, l]) => `<div class="sk">${l}<div class="bar"><i style="width:${Math.min(3, sk(s, iso).b) / 3 * 100}%"></i></div></div>`).join("")}</div>
     <button class="go" onclick="practice('${iso}')">${known ? T("practice") : T("discover")}</button></div>`;
 }
 function practice(iso) {
