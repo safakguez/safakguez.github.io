@@ -855,9 +855,20 @@ function poolFor(reg) { return C.filter(c => reg === "Alle" || c.r === reg); }
 function startQuiz() {
   const k = S.kind, reg = S.reg, typ = k === "where" ? "loc" : S.typ, pool = poolFor(reg);
   // „Kontinent: alle Staaten“ (Wunsch Lehrkräfte): jeder Staat kommt dran, Falsche kommen später noch einmal
-  const all = k !== "learn" && reg !== "Alle" && !!S.all, N = all ? pool.length : 10;
+  const all = reg !== "Alle" && !!S.all, N = all ? pool.length : 10;
   let qs = [];
-  if (k === "learn") {
+  if (k === "learn" && all) {
+    // Lernen + „Alle Staaten“: jeder Staat der Region genau einmal – neue mit Lernkarte, sonst die schwächste Frageart
+    const now = Date.now();
+    for (const c of shuffle(pool)) {
+      let ts = typesFor(c, typ).filter(t => t !== "where" || typ === "loc");
+      if (!ts.length) ts = typesFor(c, "mix").filter(t => t !== "where"); // z. B. Inselstaat ohne Umriss-/Nachbarfrage
+      if (!ts.length) continue;
+      if (!ST.seen[c.c]) { qs.push(Object.assign(makeQ(pick(ts), c.c), { intro: true })); continue; }
+      const w = shuffle(ts).map(t => ({ t, v: sk(TYPE_SKILL[t], c.c) })).sort((a, b) => (a.v.b - b.v.b) || ((a.v.d <= now ? 0 : 1) - (b.v.d <= now ? 0 : 1)));
+      qs.push(makeQ(w[0].t, c.c));
+    }
+  } else if (k === "learn") {
     const now = Date.now(), items = [];
     for (const c of pool) for (const t of typesFor(c, typ)) { if (t === "where" && typ === "mix") continue; const v = sk(TYPE_SKILL[t], c.c); items.push({ c: c.c, t, v }); }
     const due = shuffle(items.filter(x => x.v.b > 0 && x.v.d <= now)).sort((a, b) => a.v.b - b.v.b);
