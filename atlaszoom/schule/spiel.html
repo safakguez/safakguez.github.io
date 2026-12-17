@@ -1593,11 +1593,10 @@ function renderResult() {
   if (trip) { const svg = document.getElementById("resmap"); const pz = panzoom(svg); const pts = S.route.map(i => BY[i].xy); let ov = ""; for (let i = 1; i < pts.length; i++) ov += `<path class="route" d="${arcPath(pts[i - 1], pts[i])}"/>`; svg.querySelector(".ov").innerHTML = ov; pz.fit(bboxOf(S.route, svg), .2, 0, 110); }
 }
 function shareRes(sq, score) {
-  // Store-Links unter dem Ergebnis (in WhatsApp-Status/Chats anklickbar). iPhone über die Website,
-  // die bis zur iOS-Freigabe „bald im App Store“ zeigt und danach weiterleitet (keine App-Änderung nötig).
+  // EIN Link unter dem Ergebnis (1.0.12, User 17.12.2026): Instagram-Storys machen nur den ersten Link anklickbar –
+  // die Website-Seite /app/ leitet iPhone zum App Store und Android zu Google Play weiter (tool/make_app_links.py).
   const t = T("share_text", { n: dayNo(), sq, p: score }) +
-    "\n\n📲 Android: https://play.google.com/store/apps/details?id=com.atlaszoom.app" +
-    "\n🍎 iPhone: https://apps.apple.com/app/id6837924376";
+    "\n\n📲 Android & iPhone: https://safakguez.github.io/atlaszoom/app/";
   if (window.AZApp) { AZApp.postMessage(JSON.stringify({ cmd: "share", text: t })); return; }
   if (navigator.share) navigator.share({ text: t }).catch(() => {}); else { try { navigator.clipboard.writeText(t); toast(T("copied")); } catch (e) { toast(t); } }
 }
