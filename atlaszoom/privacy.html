@@ -11,19 +11,20 @@
 <main>
   <nav class="lang"><a href="index.html">← Atlas Zoom</a> · <a href="datenschutz.html">Deutsche Fassung</a></nav>
   <h1>Privacy Policy</h1>
-  <p class="small">for the app “Atlas Zoom” and this website · Last updated: December 17, 2026<br>
+  <p class="small">for the app “Atlas Zoom” and this website · Last updated: January 2, 2027<br>
     This translation is provided for information. In case of doubt, the
     <a href="datenschutz.html">German version</a> prevails.</p>
 
   <section class="card">
     <h2>In short</h2>
     <ul>
-      <li>You don't need an account and don't have to sign up.</li>
-      <li>Your game progress stays on your device. We don't run any servers for the app.</li>
+      <li>You don't need an account. Only for the optional “Friends” feature do you create one with a nickname, without an email address.</li>
+      <li>Your game progress stays on your device. Only if you turn on “Friends” does our server in the EU store what you share with your friends.</li>
       <li>We don't analyze anything ourselves: no tracking, no analytics tools, no push messages from a server.</li>
       <li>The optional daily reminder is created on your device itself (local notification).</li>
       <li>Personal data is only processed by the services listed below: Google for ads and – only if you
-        buy “Ad-free” – Google Play or the App Store and RevenueCat.</li>
+        buy “Ad-free” – Google Play or the App Store and RevenueCat. If you use “Friends”, we ourselves and Cloudflare as our service provider
+        also process data.</li>
       <li>The school edition in the browser (school code only) has no ads and no purchases and loads nothing from
         third parties.</li>
     </ul>
@@ -36,7 +37,7 @@
     More details in the <a href="impressum.html">legal notice (Impressum)</a>.</p>
 
   <h2>2. Data on your device</h2>
-  <p>The app stores the following only locally in its storage on your device: your learning progress per country, your profile (name you enter, character, outfit, experience points, daily streak), stamps, your settings (e.g. sound, language, reminder time) and whether “Ad-free” is unlocked. This data is not sent to us. You can delete it by clearing the app
+  <p>The app stores the following only locally in its storage on your device: your learning progress per country, your profile (name you enter, character, outfit, experience points, daily streak), stamps, your settings (e.g. sound, language, reminder time) and whether “Ad-free” is unlocked. This data is not sent to us unless you use “Friends” (section 6). You can delete it by clearing the app
     data in your device settings or by uninstalling the app.</p>
   <p>In the <strong>school edition in the browser</strong> (<a href="schule/">safakguez.github.io/atlaszoom/schule/</a>)
     your browser stores your learning progress, profile, settings and the school code you entered locally on your
@@ -44,6 +45,11 @@
     valid against a list. You can delete the data by clearing the site data in your browser.</p>
 
 
+  <p><strong>My travels</strong> (since version 1.2.0): The app stores marked countries, your places, comments, recommendations and photos
+    only on your device. You pick photos yourself in your system's photo dialog; the app has no access to the rest of your photo library.
+    It saves a smaller copy without location or camera data, and your original stays unchanged. None of this is sent to us unless you turn it on yourself under “Friends” (section 6). Otherwise only what you send using “Share” is passed on. Your own profile photo (optional, instead of the character) always stays on your device, even if you use “Friends”. It is saved cropped and reduced in size and does not appear on images you share. If you back up your device to your own account (e.g.
+    iCloud or Google), the data may be part
+    of that backup. You can delete items individually in the app or together with the app data. The school edition has no photos.</p>
   <p><strong>Transfer progress</strong> (since version 1.0.12): When you tap “Copy progress” in your profile, the app or your
     browser turns your progress into a code and puts it on your device's clipboard. The code is not sent to us; whether you pass it
     on (e.g. send it to yourself) is up to you. With “Paste progress” another device takes over the code, again without sending
@@ -97,22 +103,56 @@
   <p>If you share a result via “Share”, the app hands a short text to your device's share menu. What happens next is up to
     the app you choose; nothing is sent to us.</p>
 
-  <h2>6. App stores</h2>
+  <h2>6. Friends (optional, since version 1.2.0)</h2>
+  <p>“Friends” lets you connect with people you know. The feature is off until you turn it on yourself in the “Friends” area. You can use it from
+    the age of 16. Without it, everything else works as before and nothing is sent to our server.</p>
+  <ul>
+    <li><strong>Account:</strong> We store a nickname you choose, a random identifier, a friend code, the checksum of a random key (the key itself
+      stays on your device only), your character, the date you joined and last used the feature, and your agreement to the
+      <a href="regeln.html#en">rules for friends</a>. We don't ask for your name, email address or phone number.</li>
+    <li><strong>What your friends see:</strong> nickname, character, learning progress, points and daily streak. Beyond that, only what you have
+      turned on individually: countries visited, your places with recommendation and comment, up to 40 travel photos, and the place you select
+      under “Where am I?”. Places and photos are off at first. Under “What's new”, friends see what has been added.</li>
+    <li><strong>Photos</strong> are reduced in size by the app before upload, and location and camera data are removed.</li>
+    <li><strong>“Where am I?”</strong> is something you choose from a list yourself. The app does not determine your location. We only store the current
+      selection and since when it applies, no history.</li>
+    <li><strong>Friendships:</strong> We store who is friends with whom, open requests and whom you have blocked. A friendship only exists once both
+      sides agree.</li>
+    <li><strong>Search:</strong> Other users can only find you if you turn on “Let others find me by nickname”. They then see your nickname and your
+      character, nothing else.</li>
+    <li><strong>Reports:</strong> If a name, place or photo is reported, we store the reported content, the reason and who reported it in order to review
+      the report. The server also automatically checks texts for swear words, links and contact details.</li>
+    <li><strong>Protection against abuse:</strong> We count attempts to prevent mass sign-ups. For this, your IP address is stored only as a checksum
+      that changes daily and is deleted the next day.</li>
+  </ul>
+  <p><strong>Legal bases:</strong> performance of the user agreement you enter into by turning the feature on (Art. 6(1)(b) GDPR), and our legitimate interest
+    in security and in reviewing reports (Art. 6(1)(f) GDPR).</p>
+  <p><strong>Server:</strong> The feature runs on our behalf at Cloudflare (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). The databases
+    are restricted to data centres in the EU. During transmission, Cloudflare processes your IP address and technical details, and data may also be
+    processed outside the EU. Cloudflare is certified under the EU-US Data Privacy Framework.
+    More: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></p>
+  <p><strong>Deletion:</strong> If you turn something off, it disappears from the server at the next sync. You can delete your friends account in the app under
+    Profile → Friends settings → “Delete account”; all the data listed is then deleted immediately. If you no longer have the app, use
+    <a href="https://atlaszoom.zoomapps.workers.dev/delete">this page</a> (after 30 days). We automatically delete accounts unused for two years, news items
+    after 180 days and resolved reports after 180 days. Deleted data may remain in database backups for up to 7 days. You can get a copy of your
+    data by writing to privacy@decly.app.</p>
+
+  <h2>7. App stores</h2>
   <p>If you download the app from Google Play or the Apple App Store, these providers process data under
     their own responsibility (e.g. account, download, crash reports if you have enabled them). Their
     privacy policies apply.</p>
 
-  <h2>7. Children and teenagers</h2>
-  <p>The app is intended for players aged 13 and up. There is no account of our own and no chat. The name in your profile stays on your device and is not shown to anyone else. We do not knowingly collect personal data from children.</p>
+  <h2>8. Children and teenagers</h2>
+  <p>The app is intended for players aged 13 and up. There is no chat. The optional “Friends” feature is only allowed from the age of 16 (section 6). If you don't use it, the name in your profile stays on your device. The school edition has no friends feature. We do not knowingly collect personal data from children.</p>
 
-  <h2>8. This website</h2>
+  <h2>9. This website</h2>
   <p>This website is hosted on GitHub Pages (GitHub, Inc., USA). When you visit it, GitHub processes your
     IP address and technical details (e.g. browser, time) to deliver the page and keep it secure
     (Art. 6(1)(f) GDPR). The website sets no cookies, loads no external fonts and uses no analytics.
     GitHub is certified under the EU-US Data Privacy Framework.
     More: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a></p>
 
-  <h2>9. Contact by email and class links</h2>
+  <h2>10. Contact by email and class links</h2>
   <p>When you write to us, e.g. at contact@decly.app or privacy@decly.app, we process your email address,
     your name and the content of your message in order to reply (Art. 6(1)(f) GDPR; our legitimate interest
     is answering enquiries). Our mailbox is hosted by Google Workspace (Google Ireland Limited, Gordon House,
@@ -124,11 +164,11 @@
     newsletters. We delete it at any time on request, and otherwise at the latest one year after the school code
     expires. We receive no data from students (section 2).</p>
 
-  <h2>10. Retention</h2>
+  <h2>11. Retention</h2>
   <p>Data on your device remains until you delete it (see section 2). For data held by Google,
-    RevenueCat, the app stores and GitHub, their retention periods apply. For emails and class links, see section 9.</p>
+    RevenueCat, the app stores and GitHub, their retention periods apply. For “Friends”, see section 6; for emails and class links, see section 10.</p>
 
-  <h2>11. Your rights</h2>
+  <h2>12. Your rights</h2>
   <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17),
     restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21). You can
     withdraw consent at any time with effect for the future. Write to us at
@@ -137,7 +177,7 @@
     Commissioner for Data Protection and Freedom of Information, Alt-Moabit 59–61, 10555 Berlin, Germany,
     which is responsible for us.</p>
 
-  <h2>12. Changes</h2>
+  <h2>13. Changes</h2>
   <p>If the app changes, we will update this privacy policy. The version published here applies.</p>
 
   <footer>
